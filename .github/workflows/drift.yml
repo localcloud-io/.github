@@ -1,0 +1,31 @@
+name: Drift
+
+# Weekly: checks every localcloud-io repository repos.yml lists against
+# blairham/.github's baseline, through its reusable go-drift.yml pinned by
+# SHA, with this repository's repos.yml and overrides/. It reads them through
+# the org's own read-only localcloud-drift App (client ID: the
+# DRIFT_APP_CLIENT_ID variable; key: the DRIFT_APP_PRIVATE_KEY secret) and
+# keeps one drift issue here.
+on:
+  schedule:
+    - cron: '47 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drift
+  cancel-in-progress: false
+
+jobs:
+  drift:
+    name: Drift
+    permissions:
+      contents: read
+      issues: write # the one drift issue in this repository
+    uses: blairham/.github/.github/workflows/go-drift.yml@d066b603f0a37a4b7b1b44cf977a19dc04ba4a0f # v0.0.11
+    with:
+      app-client-id: ${{ vars.DRIFT_APP_CLIENT_ID }}
+    secrets:
+      DRIFT_APP_PRIVATE_KEY: ${{ secrets.DRIFT_APP_PRIVATE_KEY }}

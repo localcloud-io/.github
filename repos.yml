@@ -1,0 +1,9 @@
+# The localcloud-io repositories blairham/.github's baseline governs. The
+# weekly drift workflow (.github/workflows/drift.yml) checks each one's
+# default branch; overrides/<repo>.yml holds its reasoned departures, if any.
+owner: localcloud-io
+repos:
+  - localcloud
+# Also held to the OSS standards (localiam is the reference).
+oss-standards:
+  - localcloud
