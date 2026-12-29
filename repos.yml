@@ -4,6 +4,8 @@
 owner: localcloud-io
 repos:
   - localcloud
+  - localcloud-aws
 # Also held to the OSS standards (localiam is the reference).
 oss-standards:
   - localcloud
+  - localcloud-aws
