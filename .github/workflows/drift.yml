@@ -24,7 +24,7 @@ jobs:
     permissions:
       contents: read
       issues: write # the one drift issue in this repository
-    uses: blairham/.github/.github/workflows/go-drift.yml@d066b603f0a37a4b7b1b44cf977a19dc04ba4a0f # v0.0.11
+    uses: blairham/.github/.github/workflows/go-drift.yml@5fc3beb38c4f5f30199f922741414a215a27fe8f # v0.0.12
     with:
       app-client-id: ${{ vars.DRIFT_APP_CLIENT_ID }}
     secrets:
